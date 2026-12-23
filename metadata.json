@@ -1,0 +1,6 @@
+{
+  "name": "Farm2Market – Farmer to Buyer Direct Link",
+  "description": "Direct farmer-to-buyer agricultural marketplace connecting farms across all states of India with households, retailers, hotels, and wholesalers with zero middlemen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

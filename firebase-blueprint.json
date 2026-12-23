@@ -1,0 +1,328 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private user account with role and contact PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 240 },
+        "district": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["farmer", "buyer", "admin"] },
+        "businessType": { "type": "string", "enum": ["individual", "retailer", "wholesaler", "hotel", "supermarket", "processor", "farm"] },
+        "language": { "type": "string", "enum": ["en", "ta"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "language", "createdAt", "updatedAt"]
+    },
+    "FarmerProfile": {
+      "title": "FarmerProfile",
+      "description": "Public farm storefront profile (non-PII).",
+      "type": "object",
+      "properties": {
+        "farmerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "farmerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pincode": { "type": "string", "maxLength": 12 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "farmSizeAcres": { "type": "number" },
+        "farmingType": { "type": "string", "enum": ["Organic", "Natural", "Conventional"] },
+        "bio": { "type": "string", "maxLength": 500 },
+        "primaryCrops": { "type": "string", "maxLength": 200 },
+        "verified": { "type": "boolean" },
+        "transportAvailable": { "type": "boolean" },
+        "upiAccepted": { "type": "boolean" },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmerId", "ownerId", "farmName", "farmerName", "district", "state", "farmingType", "verified", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Agricultural produce listing available for direct purchase.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerName": { "type": "string", "maxLength": 100 },
+        "farmName": { "type": "string", "maxLength": 100 },
+        "district": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameTa": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "enum": ["rice_grains", "vegetables", "fruits", "pulses_cereals", "spices", "coconut_oilseeds", "organic", "flowers", "other"] },
+        "description": { "type": "string", "maxLength": 600 },
+        "pricePerUnit": { "type": "number" },
+        "marketPrice": { "type": "number" },
+        "unit": { "type": "string", "enum": ["kg", "quintal", "bunch", "dozen", "piece", "litre", "bag_25kg", "bag_50kg"] },
+        "availableQty": { "type": "number" },
+        "minOrderQty": { "type": "number" },
+        "bulkMinQty": { "type": "number" },
+        "bulkPricePerUnit": { "type": "number" },
+        "harvestDate": { "type": "string", "maxLength": 20 },
+        "isOrganic": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["active", "low_stock", "sold_out", "paused"] },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "farmerId", "ownerId", "farmName", "district", "name", "category", "pricePerUnit", "unit", "availableQty", "harvestDate", "isOrganic", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Direct buyer-to-farmer order record.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "maxLength": 100 },
+        "farmerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerOwnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerName": { "type": "string", "maxLength": 100 },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 40 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 20 },
+        "unitPrice": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "isBulkOrder": { "type": "boolean" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "COD", "BANK"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "cod_due"] },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "upiRef": { "type": "string", "maxLength": 60 },
+        "deliveryMethod": { "type": "string", "enum": ["LOCAL_EXPRESS", "LOCAL_SLOT", "FARM_TRANSPORT", "BUYER_PICKUP", "PARTNER_TRUCK"] },
+        "deliverySlot": { "type": "string", "maxLength": 60 },
+        "deliveryEtaMins": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "deliveryOtp": { "type": "string", "maxLength": 10 },
+        "riderName": { "type": "string", "maxLength": 100 },
+        "riderPhone": { "type": "string", "maxLength": 30 },
+        "riderVehicle": { "type": "string", "maxLength": 60 },
+        "deliveryAddress": { "type": "string", "maxLength": 260 },
+        "deliveryDistrict": { "type": "string", "maxLength": 80 },
+        "contactPhone": { "type": "string", "maxLength": 30 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "packed", "in_transit", "delivered", "rejected", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "buyerId", "buyerName", "farmerId", "farmerOwnerId", "productId", "productName", "quantity", "unit", "unitPrice", "totalAmount", "paymentMethod", "paymentStatus", "deliveryMethod", "deliveryAddress", "status", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct negotiation thread between a buyer and farmer.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "maxLength": 100 },
+        "farmerOwnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerName": { "type": "string", "maxLength": 100 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 120 },
+        "lastMessage": { "type": "string", "maxLength": 300 },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "buyerId", "buyerName", "farmerOwnerId", "farmerName", "lastMessage", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a buyer-farmer negotiation thread.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "threadId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "senderRole": { "type": "string", "enum": ["farmer", "buyer", "admin"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "offerPrice": { "type": "number" },
+        "offerQty": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "threadId", "senderId", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified buyer rating and review for a product and farmer.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewId", "productId", "farmerId", "buyerId", "buyerName", "rating", "comment", "createdAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Dispute or support ticket escalated to platform admin.",
+      "type": "object",
+      "properties": {
+        "complaintId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "maxLength": 100 },
+        "reporterRole": { "type": "string", "enum": ["farmer", "buyer", "admin"] },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "details": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "status": { "type": "string", "enum": ["open", "investigating", "resolved"] },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["complaintId", "reporterId", "reporterName", "reporterRole", "subject", "details", "status", "createdAt", "updatedAt"]
+    },
+    "HarvestAlert": {
+      "title": "HarvestAlert",
+      "description": "Buyer alert subscription for fresh harvest availability.",
+      "type": "object",
+      "properties": {
+        "alertId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "maxLength": 40 },
+        "district": { "type": "string", "maxLength": 80 },
+        "keyword": { "type": "string", "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["alertId", "buyerId", "category", "active", "createdAt"]
+    },
+    "TransportRequest": {
+      "title": "TransportRequest",
+      "description": "Delivery and mini-truck transport request from farmers.",
+      "type": "object",
+      "properties": {
+        "reqId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerName": { "type": "string", "maxLength": 100 },
+        "pickupDistrict": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "dropDistrict": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "vehicleType": { "type": "string", "enum": ["mini_truck", "pickup_van", "tractor_trailer", "cold_van"] },
+        "cargoWeightKg": { "type": "number" },
+        "preferredDate": { "type": "string", "maxLength": 20 },
+        "estimatedCost": { "type": "number" },
+        "status": { "type": "string", "enum": ["requested", "assigned", "in_transit", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reqId", "ownerId", "farmerName", "pickupDistrict", "dropDistrict", "vehicleType", "cargoWeightKg", "preferredDate", "status", "createdAt", "updatedAt"]
+    },
+    "MarketRate": {
+      "title": "MarketRate",
+      "description": "Daily updated market benchmark rate for agricultural commodities across India.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "commodity": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "commodityTa": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "enum": ["rice_grains", "vegetables", "fruits", "pulses_cereals", "spices", "coconut_oilseeds", "organic", "flowers", "other"] },
+        "unit": { "type": "string", "maxLength": 20 },
+        "mandiPrice": { "type": "number" },
+        "directFarmPrice": { "type": "number" },
+        "retailPrice": { "type": "number" },
+        "trend": { "type": "string", "enum": ["up", "down", "stable"] },
+        "changePct": { "type": "number" },
+        "hub": { "type": "string", "maxLength": 100 },
+        "updatedDate": { "type": "string", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "commodity", "category", "unit", "mandiPrice", "directFarmPrice", "retailPrice", "trend", "changePct", "hub", "updatedDate", "updatedAt"]
+    },
+    "DeliveryRider": {
+      "title": "DeliveryRider",
+      "description": "Local hyperlocal door delivery partner for Blinkit-style quick farm produce delivery.",
+      "type": "object",
+      "properties": {
+        "riderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "vehicleType": { "type": "string", "enum": ["ev_scooter", "motorcycle", "cargo_etrike", "mini_van"] },
+        "available": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "tripsCompleted": { "type": "number" },
+        "etaMins": { "type": "number" },
+        "ratePerKm": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["riderId", "ownerId", "name", "phone", "district", "state", "vehicleType", "available", "verified", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user profile and contact PII."
+    },
+    "/farmerProfiles/{farmerId}": {
+      "schema": { "$ref": "#/entities/FarmerProfile" },
+      "description": "Public farm profiles for buyer discovery."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Active agricultural product listings."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Direct orders between buyers and farmers."
+    },
+    "/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Direct buyer-farmer negotiation threads."
+    },
+    "/threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages within a direct chat thread."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public buyer reviews for products and farmers."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Support and dispute complaints handled by admins."
+    },
+    "/harvestAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/HarvestAlert" },
+      "description": "Buyer subscriptions for fresh harvest notifications."
+    },
+    "/transportRequests/{reqId}": {
+      "schema": { "$ref": "#/entities/TransportRequest" },
+      "description": "Transport and logistics booking requests."
+    },
+    "/marketRates/{rateId}": {
+      "schema": { "$ref": "#/entities/MarketRate" },
+      "description": "Daily updated agricultural market benchmark rates across India."
+    },
+    "/deliveryRiders/{riderId}": {
+      "schema": { "$ref": "#/entities/DeliveryRider" },
+      "description": "Registered local door-delivery riders available for quick produce drop-offs."
+    }
+  }
+}
